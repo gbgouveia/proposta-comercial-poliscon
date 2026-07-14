@@ -1,0 +1,294 @@
+.dashboard-section {
+  padding: 100px 24px;
+  background-color: transparent;
+}
+
+.dashboard-header {
+  max-width: 800px;
+  margin: 0 auto 5rem auto;
+}
+
+.dashboard-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 1.5rem;
+}
+
+.dashboard-desc {
+  font-size: 1.1rem;
+}
+
+/* Dashboard Frame Wrapper */
+.dashboard-wrapper {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+  background: rgba(4, 8, 20, 0.4);
+}
+
+.db-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.db-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.db-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-red { background-color: #ef4444; }
+.dot-yellow { background-color: #f59e0b; }
+.dot-green { background-color: #10b981; }
+
+.db-title-bar {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.db-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.pulse-green {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 10px #10b981;
+  animation: pulseGreen 1.5s infinite;
+}
+
+@keyframes pulseGreen {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.6; }
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+  padding: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* KPI Cards */
+.dashboard-kpi-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.kpi-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  font-size: 1.4rem;
+}
+
+.blue-glow { background: rgba(59, 130, 246, 0.1); color: #3b82f6; box-shadow: 0 0 15px rgba(59, 130, 246, 0.15); }
+.gold-glow { background: rgba(201, 150, 56, 0.1); color: #ECC278; box-shadow: 0 0 15px rgba(201, 150, 56, 0.15); }
+.green-glow { background: rgba(16, 185, 129, 0.1); color: #10b981; box-shadow: 0 0 15px rgba(16, 185, 129, 0.15); }
+
+.kpi-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.kpi-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.kpi-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 2px 0;
+}
+
+.kpi-trend {
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.text-green { color: #10b981; }
+
+/* Widgets */
+.dashboard-widget {
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-widget {
+  grid-column: span 2;
+}
+
+.widget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.widget-header h4, .dashboard-widget h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 16px;
+}
+
+.legend-item {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.legend-dot.blue { background-color: #3b82f6; }
+.legend-dot.gold { background-color: #C99638; }
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.dashboard-svg-chart {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Goal Widget */
+.goal-widget {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.radial-progress-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 15px 0;
+}
+
+.radial-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.radial-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.03);
+  stroke-width: 8;
+}
+
+.radial-fill {
+  fill: none;
+  stroke: url(#radialGlowGrad);
+  stroke-width: 8;
+  stroke-dasharray: 251.2;
+  stroke-linecap: round;
+}
+
+/* Custom radial stroke gradient definition is inside parent component */
+/* Wait, SVG gradients are defined globally or withindefs. We'll define it inside the svg itself or inline. */
+/* Let's define the radial fill stroke in CSS or use gold gradient */
+.radial-fill {
+  stroke: #C99638; /* fallback */
+  filter: drop-shadow(0 0 5px rgba(201, 150, 56, 0.4));
+}
+
+.radial-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.label-num {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.label-text {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.goal-footer p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* Responsive Grid */
+@media (max-width: 992px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .chart-widget {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    padding: 16px;
+    gap: 16px;
+  }
+  
+  .dashboard-kpi-card {
+    padding: 16px;
+  }
+}

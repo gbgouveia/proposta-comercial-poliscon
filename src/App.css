@@ -1,0 +1,50 @@
+.app-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  z-index: 1;
+}
+
+.main-content {
+  position: relative;
+  width: 100%;
+  z-index: 2;
+}
+
+/* Subtle separator lines between major sections */
+section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.03), transparent);
+  pointer-events: none;
+}
+
+section:last-of-type::after {
+  display: none;
+}
+
+/* Page entrance animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.loading-sections-fallback {
+  min-height: 100vh;
+  width: 100%;
+  background: transparent;
+}

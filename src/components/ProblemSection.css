@@ -1,0 +1,149 @@
+.problem-section {
+  padding: 100px 24px;
+  background-color: transparent;
+  z-index: 2;
+}
+
+.problem-header {
+  max-width: 800px;
+  margin: 0 auto 5rem auto;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--poliscon-gold);
+  margin-bottom: 1rem;
+}
+
+.problem-title {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.highlight-red {
+  color: #ef4444;
+  text-shadow: 0 0 30px rgba(239, 68, 68, 0.2);
+}
+
+.problem-desc {
+  font-size: 1.1rem;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* Grid Layout */
+.challenges-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-bottom: 6rem;
+}
+
+.challenge-card {
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(239, 68, 68, 0.05);
+  background: rgba(11, 26, 48, 0.2);
+}
+
+.challenge-card-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.03) 0%, rgba(3, 7, 18, 0) 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.challenge-card:hover {
+  border-color: rgba(239, 68, 68, 0.25);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(239, 68, 68, 0.05);
+  transform: translateY(-5px);
+}
+
+.challenge-card:hover .challenge-card-glow {
+  opacity: 1;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.card-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.1);
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+.challenge-icon {
+  font-size: 2rem;
+  filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.3));
+}
+
+.challenge-card-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.challenge-card-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Solution Transition Hook */
+.solution-transition {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.connector-line {
+  width: 2px;
+  background: linear-gradient(to bottom, rgba(239, 68, 68, 0.5), rgba(201, 150, 56, 0.5));
+  margin-bottom: 2rem;
+}
+
+.solution-hook-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.solution-hook-desc {
+  font-size: 1.05rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .challenges-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .challenge-card {
+    padding: 2rem;
+  }
+  
+  .problem-header {
+    margin-bottom: 3.5rem;
+  }
+}

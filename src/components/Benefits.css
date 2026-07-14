@@ -1,0 +1,143 @@
+.benefits-section {
+  padding: 100px 24px;
+  background-color: transparent;
+}
+
+.benefits-header {
+  max-width: 800px;
+  margin: 0 auto 5rem auto;
+}
+
+.benefits-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 1.5rem;
+}
+
+.benefits-desc {
+  font-size: 1.1rem;
+}
+
+/* Grid Layout */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Benefit Card */
+.benefit-card {
+  position: relative;
+  padding: 40px 30px;
+  background: rgba(11, 26, 48, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: border-color 0.3s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.benefit-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(236, 194, 120, 0.25);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Radial Glow following mouse */
+.benefit-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    400px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+    rgba(236, 194, 120, 0.06),
+    transparent 50%
+  );
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.benefit-card:hover::before {
+  opacity: 1;
+}
+
+/* Card Glow Effect (Secondary Border Highlight) */
+.benefit-card-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  z-index: 2;
+  pointer-events: none;
+  border: 1px solid transparent;
+  background: radial-gradient(
+    300px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+    rgba(236, 194, 120, 0.2),
+    transparent 40%
+  ) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.benefit-card:hover .benefit-card-glow {
+  opacity: 1;
+}
+
+/* Content styling */
+.benefit-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  color: #ECC278;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(236, 194, 120, 0.08);
+  border: 1px solid rgba(236, 194, 120, 0.15);
+  margin-bottom: 24px;
+  z-index: 3;
+}
+
+.benefit-card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+  z-index: 3;
+}
+
+.benefit-card-desc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  z-index: 3;
+}
+
+/* Responsive Grid */
+@media (max-width: 992px) {
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .benefits-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .benefit-card {
+    padding: 30px 24px;
+  }
+}
